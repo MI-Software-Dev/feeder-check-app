@@ -4,9 +4,10 @@ import {
   ProductionSchema,
   ProductionSchemaError,
 } from "../schema";
-import { FeedLayoutItem } from "../types";
+import { ComparisonItem, FeedLayoutItem } from "../types";
 import {
   CM602FeedLayoutExtractorUseCase,
+  CompareUseCase,
   FetchFeedSettingUseCase,
   NPMFeedLayoutExtractorUseCase,
 } from "../use-cases";
@@ -28,6 +29,7 @@ class FeederLayoutStore {
   errors: ProductionSchemaError = {};
   machineFeederLayouts: FeedLayoutItem[] = [];
   keihinFeederLayouts: FeedLayoutItem[] = [];
+  comparisonData: ComparisonItem[] = [];
   constructor() {
     makeAutoObservable(this);
   }
@@ -53,9 +55,10 @@ class FeederLayoutStore {
       machineFile: new File([], ""),
     };
     this.errors = {};
+    this.comparisonData = [];
   };
 
-  compareFeedLayout = async () => {
+  preparingData = async () => {
     const result = await FetchFeedSettingUseCase(
       this.selectedMachine,
       this.form.kitName,
@@ -83,6 +86,11 @@ class FeederLayoutStore {
         Swal.fire("Error", result.error);
       }
     });
+  };
+
+  compareFeedLayout = async () => {
+    await this.preparingData();
+    this.comparisonData =  CompareUseCase(this.machineFeederLayouts,this.keihinFeederLayouts)
   };
 
   onSubmit = async () => {
