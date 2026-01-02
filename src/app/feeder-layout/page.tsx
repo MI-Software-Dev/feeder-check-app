@@ -1,7 +1,12 @@
 "use client";
 import { observer } from "mobx-react";
 import { FC } from "react";
-import { FeedLayoutTable, MachineSelector, ProductionForm } from "./components";
+import {
+  ComparisonTable,
+  FeedLayoutTable,
+  MachineSelector,
+  ProductionForm,
+} from "./components";
 import { feederLayoutStore } from "./store";
 
 const Page: FC = observer(() => {
@@ -11,6 +16,7 @@ const Page: FC = observer(() => {
     selectedMachine,
     machineFeederLayouts,
     keihinFeederLayouts,
+    comparisonData,
     makeFileName,
     onClear,
     onSubmit,
@@ -37,6 +43,7 @@ const Page: FC = observer(() => {
         feedSettingData={keihinFeederLayouts}
         machineData={machineFeederLayouts}
       />
+      <ComparisonTable data={comparisonData} />
     </div>
   );
 });
